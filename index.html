@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Kalayan Silks - Online Dress Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Open+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-name">Sri Kalayan Silks</div>
+        <div class="brand-owner">Owned by Thavamani Perumal</div>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#cart" class="nav-link">Cart &amp; Billing</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#" class="nav-link" id="nav-account">👤 Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1 id="hero-title">Silks &amp; Styles for Every Occasion</h1>
+          <p>
+            SRI KALAYAN SILKS TRUSTED SHOP IN THE OVER ALL THUVARANKURICHI KONNAR COMPLEX,NEAR BY BUSSTAND
+            PH:7339117573
+          </p>
+          <button class="btn primary" data-scroll-target="#products">
+            Shop Dresses
+          </button>
+        </div>
+        <div class="hero-badge" aria-hidden="true">
+          <span>New arrivals in store</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section products-section" aria-labelledby="products-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="products-title">Browse Dresses</h2>
+          <p>Choose from collections for MENS, WOMENS and KIDS shoppers.</p>
+        </header>
+
+        <div class="product-filters" role="tablist" aria-label="Filter by">
+          <button class="chip chip-active" data-filter="all" type="button" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-filter="MEN" type="button" role="tab" aria-selected="false">Men</button>
+          <button class="chip" data-filter="WOMEN" type="button" role="tab" aria-selected="false">Women</button>
+          <button class="chip" data-filter="KIDS" type="button" role="tab" aria-selected="false">Kids</button>
+        </div>
+
+        <div class="advanced-filters">
+          <input type="text" id="search-input" placeholder="Search dresses..." class="search-bar" />
+          <select id="filter-price">
+            <option value="all">Any Price</option>
+            <option value="under1500">Under ₹1500</option>
+            <option value="1500to3000">₹1500 - ₹3000</option>
+            <option value="over3000">Over ₹3000</option>
+          </select>
+          <select id="filter-color">
+            <option value="all">Any Color</option>
+            <option value="Red">Red</option>
+            <option value="Blue">Blue</option>
+            <option value="Gold">Gold</option>
+            <option value="Green">Green</option>
+            <option value="Pink">Pink</option>
+            <option value="Yellow">Yellow</option>
+            <option value="Black">Black</option>
+          </select>
+        </div>
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="cart" class="section cart-section" aria-labelledby="cart-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="cart-title">Cart &amp; Billing</h2>
+          <p>Review your items, enter your details and confirm your order.</p>
+        </header>
+
+        <div class="cart-layout">
+          <div class="cart-items">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Size</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cart-body"></tbody>
+            </table>
+            <button id="clear-cart" class="btn ghost" type="button">
+              Clear cart
+            </button>
+          </div>
+
+          <aside class="billing-panel" aria-label="Billing summary">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total (no tax)</span>
+              <span id="summary-total">₹0.00</span>
+            </div>
+
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <h3>Customer details</h3>
+              <div class="form-row">
+                <label>
+                  Full name
+                  <input type="text" name="name" required />
+                </label>
+                <label>
+                  Phone
+                  <input type="tel" name="phone" required />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>
+                  Email
+                  <input type="email" name="email" />
+                </label>
+              </div>
+              <label>
+                Address
+                <textarea name="address" rows="3" placeholder="Door no, street, area" required></textarea>
+              </label>
+              <div class="form-row">
+                <label>
+                  City
+                  <input type="text" name="city" required />
+                </label>
+                <label>
+                  Pincode
+                  <input type="text" name="pincode" required />
+                </label>
+              </div>
+
+              <fieldset class="payment-methods">
+                <legend>Payment method</legend>
+                <label>
+                  <input type="radio" name="payment" value="cod" checked />
+                  Cash on Delivery
+                </label>
+                <label>
+                  <input type="radio" name="payment" value="online" />
+                  Online Payment (demo)
+                </label>
+              </fieldset>
+
+              <button type="submit" class="btn primary full-width">
+                Place Order
+              </button>
+              <p id="checkout-status" class="form-status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <header class="section-header">
+            <h2 id="contact-title">Contact &amp; Store Info</h2>
+          </header>
+          <ul class="contact-list">
+            <li><strong>Shop:</strong> Sri Kalayan Silks</li>
+            <li><strong>Owner:</strong> Thavamani Perumal</li>
+            <li><strong>Address:</strong> busstand opposite,konnar complex</li>
+            <li><strong>Phone:</strong> +91-7339117573</li>
+            <li><strong>Email:</strong> sales@srikalyansilks.com</li>
+            <li><strong>Timings:</strong> 9:00 AM – 10:00 PM, All days</li>
+          </ul>
+        </div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <h3>Send a quick message</h3>
+          <label>
+            Name
+            <input type="text" name="cname" required />
+          </label>
+          <label>
+            Message
+            <textarea name="cmsg" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn secondary">Submit</button>
+          <p id="contact-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        © <span id="footer-year"></span> Sri Kalayan Silks. All rights
+        reserved.
+      </p>
+    </div>
+  </footer>
+
+  <div id="payment-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="payment-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>
+        ×
+      </button>
+      <h3 id="payment-modal-title">Select Online Payment Method</h3>
+      <div class="payment-selection-tabs">
+        <button type="button" class="pay-tab active" data-pay-type="upi">UPI (GPay/PhonePe/Paytm)</button>
+        <button type="button" class="pay-tab" data-pay-type="bank">Net Banking</button>
+      </div>
+
+      <div id="pay-panel-upi" class="pay-panel active">
+        <div class="upi-apps">
+          <label class="upi-app-card">
+            <input type="radio" name="upi-provider" value="gpay" checked>
+            <div class="app-logo gpay">GPay</div>
+          </label>
+          <label class="upi-app-card">
+            <input type="radio" name="upi-provider" value="phonepe">
+            <div class="app-logo phonepe">PhonePe</div>
+          </label>
+          <label class="upi-app-card">
+            <input type="radio" name="upi-provider" value="paytm">
+            <div class="app-logo paytm">Paytm</div>
+          </label>
+        </div>
+        <label style="margin-top:1rem; display:block;">
+          Enter UPI ID
+          <input type="text" id="upi-id-input" placeholder="username@bank"
+            style="width:100%; padding:0.8rem; margin-top:0.5rem; border-radius:6px; border:1px solid var(--color-border);">
+        </label>
+      </div>
+
+      <div id="pay-panel-bank" class="pay-panel">
+        <label style="display:block; margin-bottom:1rem;">
+          Select Your Bank
+          <select id="bank-select"
+            style="width:100%; padding:0.8rem; margin-top:0.5rem; border-radius:6px; border:1px solid var(--color-border); background:white;">
+            <option value="">-- Choose a Bank --</option>
+            <option value="sbi">State Bank of India (SBI)</option>
+            <option value="hdfc">HDFC Bank</option>
+            <option value="icici">ICICI Bank</option>
+            <option value="axis">Axis Bank</option>
+            <option value="kotak">Kotak Mahindra</option>
+            <option value="pnb">Punjab National Bank</option>
+            <option value="bob">Bank of Baroda</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <button type="button" id="mock-payment-success" class="btn primary full-width">
+          Pay Now & Confirm Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>×</button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <form id="login-form" class="auth-form active">
+        <h3>Welcome Back</h3>
+        <p id="login-error" class="form-status error"></p>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required /></label>
+        <button type="submit" class="btn primary full-width">Login</button>
+      </form>
+
+      <form id="register-form" class="auth-form">
+        <h3>Create Account</h3>
+        <p id="register-error" class="form-status error"></p>
+        <label>Full Name <input type="text" name="name" required /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required /></label>
+        <button type="submit" class="btn primary full-width">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal profile-modal-wrapper" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>×</button>
+      <h3>My Account</h3>
+      <p>Welcome, <span id="profile-name"></span>! <a href="#" id="logout-btn" class="text-sm">Log out</a></p>
+
+      <div class="profile-layout">
+        <div class="profile-nav">
+          <button class="profile-tab active" data-target="panel-orders">My Orders</button>
+          <button class="profile-tab" data-target="panel-wishlist">Wishlist</button>
+          <button class="profile-tab" data-target="panel-returns">Track & Returns</button>
+        </div>
+
+        <div class="profile-content">
+          <div id="panel-orders" class="profile-panel active">
+            <h4>Order History</h4>
+            <div id="orders-list"></div>
+          </div>
+
+          <div id="panel-wishlist" class="profile-panel">
+            <h4>My Wishlist</h4>
+            <div id="wishlist-grid" class="mini-grid"></div>
+          </div>
+
+          <div id="panel-returns" class="profile-panel">
+            <h4>Track Order / Request Return</h4>
+            <form id="track-form" class="inline-form">
+              <input type="text" name="orderId" placeholder="Order ID (e.g. SKS-123456)" required />
+              <button type="submit" class="btn secondary">Lookup</button>
+            </form>
+            <div id="track-result" style="margin-top: 1rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal pdp-modal-wrapper" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-xl">
+      <button type="button" class="modal-close" aria-label="Close" data-close-modal>×</button>
+      <div class="pdp-layout" id="pdp-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
